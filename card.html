@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your secret card</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤫</text></svg>">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+         background: #17133a; color: #fff; }
+  .card { width: min(440px, 100%); background: #241f5c; border-radius: 28px; padding: 28px 26px; text-align: center;
+          border-top: 10px solid var(--c, #a78bfa); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+  .game { font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #bdb9ec; }
+  .emoji { font-size: 72px; margin: 14px 0 6px; }
+  .heading { font-size: 18px; color: #d8d5ff; }
+  .title { font-family: var(--font-fun); font-size: 40px; line-height: 1.1; margin: 8px 0 14px; color: var(--c, #a78bfa); }
+  .body p { font-size: 18px; line-height: 1.45; margin: 8px 0; color: #eeeaff; }
+  .foot { margin-top: 18px; font-size: 14px; color: #bdb9ec; }
+  .bad { font-size: 20px; }
+</style>
+</head>
+<body>
+<div id="card" class="card"></div>
+<script type="module">
+  import { decodeCard, esc } from './assets/core.js';
+  const el = document.getElementById('card');
+  const c = decodeCard(location.hash.slice(1));
+  if (!c) {
+    el.innerHTML = '<p class="bad">This card link is broken. Ask your teacher to send it again.</p>';
+  } else {
+    if (c.c) el.style.setProperty('--c', c.c);
+    el.innerHTML = `
+      <div class="game">${esc(c.g || '')}</div>
+      <div class="emoji">${esc(c.e || '🤫')}</div>
+      <div class="heading">${esc(c.h || 'Your card')}</div>
+      <div class="title">${esc(c.t || '')}</div>
+      <div class="body">${(c.b || []).map((line) => `<p>${esc(line)}</p>`).join('')}</div>
+      <div class="foot">🤫 Don't show this card to anyone.</div>`;
+  }
+</script>
+</body>
+</html>

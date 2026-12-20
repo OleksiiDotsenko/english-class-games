@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Class Games</title>
+<meta name="description" content="Ігри для онлайн-уроків англійської: екран показуєш у Zoom, керуєш грою з пульта.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/console.css">
+</head>
+<body class="home">
+<header class="h-hero">
+  <div class="h-logo">🎲</div>
+  <div>
+    <h1>English Class Games</h1>
+    <p>Ігри для онлайн-уроків англійської: екран показуєш у Zoom, а керуєш грою з пульта.</p>
+  </div>
+</header>
+
+<main class="h-main">
+  <section class="h-games" id="games" aria-label="Ігри"></section>
+
+  <aside>
+    <section class="panel">
+      <h2 class="panel-title">Гравці на сьогодні</h2>
+      <textarea id="players" class="input" rows="8" placeholder="Sam&#10;Mia&#10;Leo"></textarea>
+      <p class="field-hint">Кожне ім’я з нового рядка або через кому. Список спільний для всіх ігор і зберігається лише в цьому браузері.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" id="savePlayers">Зберегти</button>
+        <span id="saved" class="muted small"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Як грати в Zoom</h2>
+      <ol class="howto">
+        <li>Відкрий гру — це <b>пульт</b>, його бачиш лише ти.</li>
+        <li>Натисни <b>«🖥 Відкрити екран»</b> — з’явиться друге вікно.</li>
+        <li>У Zoom: <b>Share</b> → вибери вікно <b>«🖥 ЕКРАН — …»</b>, а не весь екран.</li>
+        <li>Керуй грою з пульта — екран оновлюється сам.</li>
+      </ol>
+      <p class="field-hint">Розстав вікна поруч, щоб пульт не закривав екран. Для Sound Check у вікні Share постав галочку <b>Share sound</b>.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="h-foot">Без реєстрації й без збору даних: імена й ігри зберігаються лише у твоєму браузері.</footer>
+
+<script type="module">
+  import { GAMES } from './games/registry.js';
+  import { loadPlayers, savePlayers, parseNames, esc } from './assets/core.js';
+
+  document.getElementById('games').innerHTML = GAMES.map((g) => `
+    <a class="g-card" style="--c:${g.color}" href="console.html?g=${g.id}">
+      <div class="g-title"><span>${g.emoji}</span>${esc(g.title)}</div>
+      <p class="g-desc">${esc(g.ua)}</p>
+      <div class="g-meta">
+        ${g.skills.map((s) => `<span class="g-skill">${esc(s)}</span>`).join('')}
+        <span>⏱ ${esc(g.time)}</span>
+        <span>👥 ${esc(g.who)}</span>
+      </div>
+      <div class="g-open">Відкрити пульт →</div>
+    </a>`).join('');
+
+  const box = document.getElementById('players');
+  const saved = document.getElementById('saved');
+  box.value = loadPlayers().join('\n');
+  document.getElementById('savePlayers').addEventListener('click', () => {
+    const list = savePlayers(parseNames(box.value));
+    box.value = list.join('\n');
+    saved.textContent = list.length ? `Збережено: ${list.length}` : 'Список порожній';
+  });
+</script>
+</body>
+</html>
